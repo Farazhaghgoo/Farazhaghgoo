@@ -4,15 +4,15 @@
     "https://api.github.com/search/commits",
     "https://github.com/Farazhaghgoo?tab=overview"
   ],
-  "snapshot": "2026-11-29",
+  "snapshot": "2026-11-30",
   "scope": "GitHub contribution calendar totals; public commits by name; private contributions as daily counts only, as shared on the public profile",
   "from": "2025-11-30",
-  "to": "2026-11-29",
-  "total": 1377,
+  "to": "2026-11-30",
+  "total": 1389,
   "public": 688,
-  "private": 689,
-  "active": 120,
-  "streak": 12,
+  "private": 701,
+  "active": 122,
+  "streak": 14,
   "best": {
     "date": "2026-09-27",
     "total": 56
@@ -51,9 +51,14 @@
   ],
   "feed": [
     {
+      "from": "2026-11-30",
+      "private": 6,
+      "date": "2026-11-30"
+    },
+    {
       "from": "2026-11-23",
-      "private": 76,
-      "date": "2026-11-28"
+      "private": 82,
+      "date": "2026-11-29"
     },
     {
       "date": "2026-11-26",
@@ -124,11 +129,6 @@
       "from": "2026-11-14",
       "private": 1,
       "date": "2026-11-14"
-    },
-    {
-      "date": "2026-11-12",
-      "repo": "charger-drama",
-      "message": "README: link the download to the latest release"
     }
   ],
   "days": [
@@ -2318,9 +2318,15 @@
     },
     {
       "date": "2026-11-29",
-      "level": 0,
-      "total": 0,
-      "private": 0
+      "level": 1,
+      "total": 6,
+      "private": 6
+    },
+    {
+      "date": "2026-11-30",
+      "level": 1,
+      "total": 6,
+      "private": 6
     }
   ]
 }
