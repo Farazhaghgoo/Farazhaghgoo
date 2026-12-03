@@ -4,14 +4,14 @@
     "https://api.github.com/search/commits",
     "https://github.com/Farazhaghgoo?tab=overview"
   ],
-  "snapshot": "2026-12-02",
+  "snapshot": "2026-12-03",
   "scope": "GitHub contribution calendar totals; public commits by name; private contributions as daily counts only, as shared on the public profile",
   "from": "2025-11-30",
-  "to": "2026-12-02",
-  "total": 1403,
-  "public": 688,
+  "to": "2026-12-03",
+  "total": 1408,
+  "public": 693,
   "private": 715,
-  "active": 122,
+  "active": 124,
   "streak": 14,
   "best": {
     "date": "2026-09-27",
@@ -20,8 +20,8 @@
   "repos": [
     {
       "name": "EXAMassist",
-      "commits": 169,
-      "last": "2026-11-24"
+      "commits": 174,
+      "last": "2026-12-03"
     },
     {
       "name": "hamiYami",
@@ -51,6 +51,21 @@
   ],
   "feed": [
     {
+      "date": "2026-12-03",
+      "repo": "EXAMassist",
+      "message": "Add PoliTo 2027/28 EN/IT routes, Bocconi 5-q sample, and 35 16:9 SEO visuals with 6-language i18n"
+    },
+    {
+      "date": "2026-12-03",
+      "repo": "EXAMassist",
+      "message": "Only trust the geo header the hosting edge writes"
+    },
+    {
+      "date": "2026-12-02",
+      "repo": "EXAMassist",
+      "message": "Add Steam-style regional pricing and 16:9 blueprint SEO visuals"
+    },
+    {
       "from": "2026-11-30",
       "private": 20,
       "date": "2026-11-30"
@@ -76,16 +91,6 @@
       "message": "Initial release of L4ALL HR-to-Moodle learner import app"
     },
     {
-      "date": "2026-11-24",
-      "repo": "EXAMassist",
-      "message": "Show real question counts on the start pages instead of NaN"
-    },
-    {
-      "date": "2026-11-23",
-      "repo": "EXAMassist",
-      "message": "Add interactive PoliTo Physics II course for Computer Engineering"
-    },
-    {
       "date": "2026-11-22",
       "repo": "fliwyee",
       "message": "v0.5.1: replay from the real sentence start, pause on capture, simpler tags"
@@ -99,11 +104,6 @@
       "date": "2026-11-20",
       "repo": "fliwyee",
       "message": "v0.5: notebooks, tags, bold copy, sentence replay, HTML files"
-    },
-    {
-      "date": "2026-11-20",
-      "repo": "EXAMassist",
-      "message": "Keep the home page text readable over the moving drawing"
     },
     {
       "date": "2026-11-20",
@@ -2336,8 +2336,14 @@
     },
     {
       "date": "2026-12-02",
-      "level": 0,
-      "total": 0,
+      "level": 1,
+      "total": 2,
+      "private": 0
+    },
+    {
+      "date": "2026-12-03",
+      "level": 1,
+      "total": 3,
       "private": 0
     }
   ]
