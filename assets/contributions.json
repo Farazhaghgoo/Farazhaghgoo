@@ -8,21 +8,16 @@
   "scope": "GitHub contribution calendar totals; public commits by name; private contributions as daily counts only, as shared on the public profile",
   "from": "2025-12-07",
   "to": "2026-12-10",
-  "total": 1411,
-  "public": 693,
-  "private": 718,
-  "active": 124,
+  "total": 1434,
+  "public": 688,
+  "private": 746,
+  "active": 125,
   "streak": 14,
   "best": {
     "date": "2026-09-27",
     "total": 56
   },
   "repos": [
-    {
-      "name": "EXAMassist",
-      "commits": 175,
-      "last": "2026-12-09"
-    },
     {
       "name": "hamiYami",
       "commits": 41,
@@ -47,33 +42,23 @@
       "name": "fliwyee",
       "commits": 25,
       "last": "2026-11-22"
+    },
+    {
+      "name": "nuts",
+      "commits": 23,
+      "last": "2026-11-12"
     }
   ],
   "feed": [
     {
       "from": "2026-12-07",
-      "private": 3,
-      "date": "2026-12-09"
-    },
-    {
-      "date": "2026-12-03",
-      "repo": "EXAMassist",
-      "message": "Add PoliTo 2027/28 EN/IT routes, Bocconi 5-q sample, and 35 16:9 SEO visuals with 6-language i18n"
-    },
-    {
-      "date": "2026-12-03",
-      "repo": "EXAMassist",
-      "message": "Only trust the geo header the hosting edge writes"
-    },
-    {
-      "date": "2026-12-02",
-      "repo": "EXAMassist",
-      "message": "Add Steam-style regional pricing and 16:9 blueprint SEO visuals"
+      "private": 28,
+      "date": "2026-12-10"
     },
     {
       "from": "2026-11-30",
-      "private": 20,
-      "date": "2026-11-30"
+      "private": 23,
+      "date": "2026-12-03"
     },
     {
       "from": "2026-11-23",
@@ -129,6 +114,21 @@
       "date": "2026-11-18",
       "repo": "clipmaxxing",
       "message": "Smart Edit: cut points settle into quiet audio, not on the voice"
+    },
+    {
+      "from": "2026-11-14",
+      "private": 1,
+      "date": "2026-11-14"
+    },
+    {
+      "date": "2026-11-12",
+      "repo": "charger-drama",
+      "message": "README: link the download to the latest release"
+    },
+    {
+      "date": "2026-11-12",
+      "repo": "charger-drama",
+      "message": "Add launch tracing for troubleshooting"
     }
   ],
   "days": [
@@ -2302,7 +2302,7 @@
       "date": "2026-12-03",
       "level": 1,
       "total": 3,
-      "private": 0
+      "private": 3
     },
     {
       "date": "2026-12-04",
@@ -2338,13 +2338,13 @@
       "date": "2026-12-09",
       "level": 1,
       "total": 3,
-      "private": 1
+      "private": 3
     },
     {
       "date": "2026-12-10",
-      "level": 0,
-      "total": 0,
-      "private": 0
+      "level": 2,
+      "total": 23,
+      "private": 23
     }
   ]
 }
