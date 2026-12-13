@@ -4,14 +4,14 @@
     "https://api.github.com/search/commits",
     "https://github.com/Farazhaghgoo?tab=overview"
   ],
-  "snapshot": "2026-12-12",
+  "snapshot": "2026-12-13",
   "scope": "GitHub contribution calendar totals; public commits by name; private contributions as daily counts only, as shared on the public profile",
-  "from": "2025-12-07",
-  "to": "2026-12-12",
-  "total": 1483,
-  "public": 688,
-  "private": 795,
-  "active": 127,
+  "from": "2025-12-14",
+  "to": "2026-12-13",
+  "total": 1487,
+  "public": 685,
+  "private": 802,
+  "active": 124,
   "streak": 14,
   "best": {
     "date": "2026-09-27",
@@ -52,7 +52,7 @@
   "feed": [
     {
       "from": "2026-12-07",
-      "private": 77,
+      "private": 84,
       "date": "2026-12-12"
     },
     {
@@ -132,48 +132,6 @@
     }
   ],
   "days": [
-    {
-      "date": "2025-12-07",
-      "level": 1,
-      "total": 1,
-      "private": 0
-    },
-    {
-      "date": "2025-12-08",
-      "level": 1,
-      "total": 1,
-      "private": 0
-    },
-    {
-      "date": "2025-12-09",
-      "level": 0,
-      "total": 0,
-      "private": 0
-    },
-    {
-      "date": "2025-12-10",
-      "level": 0,
-      "total": 0,
-      "private": 0
-    },
-    {
-      "date": "2025-12-11",
-      "level": 1,
-      "total": 1,
-      "private": 0
-    },
-    {
-      "date": "2025-12-12",
-      "level": 0,
-      "total": 0,
-      "private": 0
-    },
-    {
-      "date": "2025-12-13",
-      "level": 0,
-      "total": 0,
-      "private": 0
-    },
     {
       "date": "2025-12-14",
       "level": 0,
@@ -2354,9 +2312,15 @@
     },
     {
       "date": "2026-12-12",
-      "level": 2,
-      "total": 21,
-      "private": 21
+      "level": 3,
+      "total": 28,
+      "private": 28
+    },
+    {
+      "date": "2026-12-13",
+      "level": 0,
+      "total": 0,
+      "private": 0
     }
   ]
 }
