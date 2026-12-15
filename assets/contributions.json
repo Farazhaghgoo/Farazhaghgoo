@@ -4,18 +4,18 @@
     "https://api.github.com/search/commits",
     "https://github.com/Farazhaghgoo?tab=overview"
   ],
-  "snapshot": "2026-12-14",
+  "snapshot": "2026-12-15",
   "scope": "GitHub contribution calendar totals; public commits by name; private contributions as daily counts only, as shared on the public profile",
   "from": "2025-12-14",
-  "to": "2026-12-14",
-  "total": 1490,
-  "public": 685,
-  "private": 805,
-  "active": 125,
+  "to": "2026-12-15",
+  "total": 1684,
+  "public": 361,
+  "private": 1323,
+  "active": 126,
   "streak": 14,
   "best": {
     "date": "2026-09-27",
-    "total": 56
+    "total": 84
   },
   "repos": [
     {
@@ -51,18 +51,23 @@
   ],
   "feed": [
     {
+      "from": "2026-12-14",
+      "private": 1,
+      "date": "2026-12-14"
+    },
+    {
       "from": "2026-12-07",
-      "private": 87,
+      "private": 106,
       "date": "2026-12-13"
     },
     {
       "from": "2026-11-30",
-      "private": 23,
+      "private": 30,
       "date": "2026-12-03"
     },
     {
       "from": "2026-11-23",
-      "private": 82,
+      "private": 88,
       "date": "2026-11-29"
     },
     {
@@ -87,7 +92,7 @@
     },
     {
       "from": "2026-11-18",
-      "private": 18,
+      "private": 34,
       "date": "2026-11-21"
     },
     {
@@ -116,19 +121,14 @@
       "message": "Smart Edit: cut points settle into quiet audio, not on the voice"
     },
     {
-      "from": "2026-11-14",
-      "private": 1,
+      "from": "2026-11-09",
+      "private": 52,
       "date": "2026-11-14"
     },
     {
       "date": "2026-11-12",
       "repo": "charger-drama",
       "message": "README: link the download to the latest release"
-    },
-    {
-      "date": "2026-11-12",
-      "repo": "charger-drama",
-      "message": "Add launch tracing for troubleshooting"
     }
   ],
   "days": [
@@ -938,7 +938,7 @@
     },
     {
       "date": "2026-04-27",
-      "level": 2,
+      "level": 1,
       "total": 17,
       "private": 12
     },
@@ -986,7 +986,7 @@
     },
     {
       "date": "2026-05-05",
-      "level": 2,
+      "level": 1,
       "total": 15,
       "private": 14
     },
@@ -1028,7 +1028,7 @@
     },
     {
       "date": "2026-05-12",
-      "level": 3,
+      "level": 2,
       "total": 28,
       "private": 10
     },
@@ -1250,7 +1250,7 @@
     },
     {
       "date": "2026-06-18",
-      "level": 2,
+      "level": 1,
       "total": 16,
       "private": 16
     },
@@ -1418,7 +1418,7 @@
     },
     {
       "date": "2026-07-16",
-      "level": 2,
+      "level": 1,
       "total": 19,
       "private": 6
     },
@@ -1496,7 +1496,7 @@
     },
     {
       "date": "2026-07-29",
-      "level": 4,
+      "level": 3,
       "total": 47,
       "private": 47
     },
@@ -1839,26 +1839,26 @@
     {
       "date": "2026-09-24",
       "level": 3,
-      "total": 29,
-      "private": 0
+      "total": 40,
+      "private": 33
     },
     {
       "date": "2026-09-25",
       "level": 1,
-      "total": 2,
-      "private": 0
+      "total": 3,
+      "private": 3
     },
     {
       "date": "2026-09-26",
       "level": 3,
-      "total": 36,
-      "private": 0
+      "total": 54,
+      "private": 54
     },
     {
       "date": "2026-09-27",
       "level": 4,
-      "total": 56,
-      "private": 0
+      "total": 84,
+      "private": 84
     },
     {
       "date": "2026-09-28",
@@ -1875,14 +1875,14 @@
     {
       "date": "2026-09-30",
       "level": 1,
-      "total": 7,
-      "private": 1
+      "total": 10,
+      "private": 10
     },
     {
       "date": "2026-10-01",
       "level": 3,
-      "total": 36,
-      "private": 2
+      "total": 44,
+      "private": 26
     },
     {
       "date": "2026-10-02",
@@ -1904,9 +1904,9 @@
     },
     {
       "date": "2026-10-05",
-      "level": 2,
-      "total": 15,
-      "private": 1
+      "level": 1,
+      "total": 19,
+      "private": 13
     },
     {
       "date": "2026-10-06",
@@ -1917,12 +1917,12 @@
     {
       "date": "2026-10-07",
       "level": 1,
-      "total": 13,
-      "private": 1
+      "total": 18,
+      "private": 16
     },
     {
       "date": "2026-10-08",
-      "level": 2,
+      "level": 1,
       "total": 17,
       "private": 0
     },
@@ -1946,7 +1946,7 @@
     },
     {
       "date": "2026-10-12",
-      "level": 3,
+      "level": 2,
       "total": 28,
       "private": 0
     },
@@ -1964,7 +1964,7 @@
     },
     {
       "date": "2026-10-15",
-      "level": 3,
+      "level": 2,
       "total": 30,
       "private": 0
     },
@@ -2037,26 +2037,26 @@
     {
       "date": "2026-10-27",
       "level": 2,
-      "total": 18,
-      "private": 0
+      "total": 31,
+      "private": 31
     },
     {
       "date": "2026-10-28",
       "level": 1,
-      "total": 7,
-      "private": 1
+      "total": 10,
+      "private": 10
     },
     {
       "date": "2026-10-29",
       "level": 4,
-      "total": 52,
-      "private": 0
+      "total": 78,
+      "private": 78
     },
     {
       "date": "2026-10-30",
       "level": 1,
-      "total": 6,
-      "private": 0
+      "total": 9,
+      "private": 9
     },
     {
       "date": "2026-10-31",
@@ -2073,20 +2073,20 @@
     {
       "date": "2026-11-02",
       "level": 2,
-      "total": 26,
-      "private": 0
+      "total": 39,
+      "private": 39
     },
     {
       "date": "2026-11-03",
       "level": 1,
-      "total": 8,
-      "private": 0
+      "total": 12,
+      "private": 12
     },
     {
       "date": "2026-11-04",
       "level": 1,
-      "total": 4,
-      "private": 0
+      "total": 6,
+      "private": 6
     },
     {
       "date": "2026-11-05",
@@ -2115,14 +2115,14 @@
     {
       "date": "2026-11-09",
       "level": 1,
-      "total": 12,
-      "private": 0
+      "total": 18,
+      "private": 18
     },
     {
       "date": "2026-11-10",
       "level": 2,
-      "total": 19,
-      "private": 0
+      "total": 28,
+      "private": 27
     },
     {
       "date": "2026-11-11",
@@ -2139,8 +2139,8 @@
     {
       "date": "2026-11-13",
       "level": 1,
-      "total": 4,
-      "private": 0
+      "total": 6,
+      "private": 6
     },
     {
       "date": "2026-11-14",
@@ -2162,27 +2162,27 @@
     },
     {
       "date": "2026-11-17",
-      "level": 2,
+      "level": 1,
       "total": 15,
       "private": 0
     },
     {
       "date": "2026-11-18",
-      "level": 2,
-      "total": 14,
-      "private": 2
+      "level": 1,
+      "total": 16,
+      "private": 8
     },
     {
       "date": "2026-11-19",
       "level": 2,
-      "total": 20,
-      "private": 5
+      "total": 23,
+      "private": 11
     },
     {
       "date": "2026-11-20",
       "level": 2,
-      "total": 18,
-      "private": 2
+      "total": 20,
+      "private": 6
     },
     {
       "date": "2026-11-21",
@@ -2199,18 +2199,18 @@
     {
       "date": "2026-11-23",
       "level": 2,
-      "total": 19,
-      "private": 17
+      "total": 21,
+      "private": 21
     },
     {
       "date": "2026-11-24",
       "level": 1,
-      "total": 9,
-      "private": 8
+      "total": 10,
+      "private": 10
     },
     {
       "date": "2026-11-25",
-      "level": 2,
+      "level": 1,
       "total": 14,
       "private": 14
     },
@@ -2222,13 +2222,13 @@
     },
     {
       "date": "2026-11-27",
-      "level": 2,
+      "level": 1,
       "total": 17,
       "private": 17
     },
     {
       "date": "2026-11-28",
-      "level": 2,
+      "level": 1,
       "total": 18,
       "private": 18
     },
@@ -2253,14 +2253,14 @@
     {
       "date": "2026-12-02",
       "level": 1,
-      "total": 2,
-      "private": 0
+      "total": 4,
+      "private": 4
     },
     {
       "date": "2026-12-03",
       "level": 1,
-      "total": 3,
-      "private": 3
+      "total": 6,
+      "private": 6
     },
     {
       "date": "2026-12-04",
@@ -2295,14 +2295,14 @@
     {
       "date": "2026-12-09",
       "level": 1,
-      "total": 3,
-      "private": 3
+      "total": 4,
+      "private": 4
     },
     {
       "date": "2026-12-10",
-      "level": 3,
-      "total": 31,
-      "private": 31
+      "level": 2,
+      "total": 39,
+      "private": 39
     },
     {
       "date": "2026-12-11",
@@ -2312,18 +2312,24 @@
     },
     {
       "date": "2026-12-12",
-      "level": 3,
-      "total": 28,
-      "private": 28
+      "level": 2,
+      "total": 35,
+      "private": 35
     },
     {
       "date": "2026-12-13",
       "level": 1,
-      "total": 3,
-      "private": 3
+      "total": 6,
+      "private": 6
     },
     {
       "date": "2026-12-14",
+      "level": 1,
+      "total": 1,
+      "private": 1
+    },
+    {
+      "date": "2026-12-15",
       "level": 0,
       "total": 0,
       "private": 0
