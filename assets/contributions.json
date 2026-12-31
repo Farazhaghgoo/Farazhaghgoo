@@ -7,10 +7,10 @@
   "scope": "GitHub contribution calendar totals, split into public and private as daily counts only, as shared on the public profile",
   "from": "2025-12-28",
   "to": "2026-12-31",
-  "total": 1910,
+  "total": 1976,
   "public": 358,
-  "private": 1552,
-  "active": 132,
+  "private": 1618,
+  "active": 133,
   "streak": 14,
   "best": {
     "date": "2026-12-24",
@@ -19,27 +19,27 @@
   "recent": [
     {
       "days": 7,
-      "total": 35
+      "total": 101
     },
     {
       "days": 30,
-      "total": 349
+      "total": 415
     },
     {
       "days": 90,
-      "total": 1008
+      "total": 1074
     },
     {
       "days": 180,
-      "total": 1539
+      "total": 1605
     }
   ],
   "weeks": [
     {
       "from": "2026-12-30",
       "public": 0,
-      "private": 25,
-      "date": "2026-12-30"
+      "private": 91,
+      "date": "2026-12-31"
     },
     {
       "from": "2026-12-22",
@@ -2337,15 +2337,15 @@
     },
     {
       "date": "2026-12-30",
-      "level": 1,
-      "total": 25,
-      "private": 25
+      "level": 2,
+      "total": 52,
+      "private": 52
     },
     {
       "date": "2026-12-31",
-      "level": 0,
-      "total": 0,
-      "private": 0
+      "level": 2,
+      "total": 39,
+      "private": 39
     }
   ]
 }
