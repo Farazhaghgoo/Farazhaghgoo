@@ -24,11 +24,9 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      # Reads only public data: the contribution calendar, the public commit search and
-      # the profile's day view. It keeps the previous image if anything looks wrong.
+      # Reads only public data: the contribution calendar and the profile's day view.
+      # It keeps the previous image if anything looks wrong.
       - name: Render control room
-        env:
-          GITHUB_TOKEN: ${{ github.token }}   # only raises the public search rate limit; it cannot read private repositories
         # A push means the design may have changed, so redraw even if the numbers have not.
         run: python3 scripts/update_contributions.py ${{ github.event_name == 'push' && '--force' || '' }}
 

@@ -1,50 +1,36 @@
-"""Render the control room: a year of contributions, public by project, private as counts only.
+"""Render the control room: a year of contributions, public and private, as counts only.
 
 Its numbers are GitHub's own contribution calendar, so the total matches the
-"contributions in the last year" figure on the profile. Three public sources, no token needed:
+"contributions in the last year" figure on the profile. Two public sources, no token needed:
 
 - The contribution calendar gives the total per day, private contributions included
   (the profile shares those counts).
-- The commit search API gives public commits by this account in any public repository.
 - The profile's day view gives the number of private contributions on a given day.
 
-Private repository names and commit messages are never requested, shown or stored.
-If GITHUB_TOKEN is set it only raises the search rate limit. Python standard library only.
+No repository names or commit messages, public or private, are requested, shown or stored.
+Python standard library only.
 """
 import argparse
-import collections
 import datetime as dt
 from html import escape, unescape
 from html.parser import HTMLParser
 import json
 import math
-import os
 from pathlib import Path
 import re
 import time
 from urllib.error import HTTPError
-from urllib.parse import quote
 from urllib.request import Request, urlopen
 
 USER = 'Farazhaghgoo'
-API = 'https://api.github.com'
 WEB = 'https://github.com'
-FEED_PER_REPO = 3          # newest commits shown per public repository
-FEED_PRIVATE_WEEKS = 6     # newest weeks of private work shown, as masked rows
-FEED_ROWS = 16             # rows in the scrolling feed, newest first
+FEED_WEEKS = 16            # rows in the scrolling week-by-week panel, newest first
 RECHECK_DAYS = 7           # older days are final; their private counts are reused from the last snapshot
-LIGHT_DAYS = 14            # a project's status light is on if it had work this recently
 UA = 'profile-control-room-renderer'
 
 BG, BAR, PANEL, LINE, MUTED, CREAM = '#0B0E14', '#161B24', '#111722', '#29313C', '#939BA8', '#F3EFE5'
 PUBLIC, PRIVATE, AMBER, TEAL = '#FF642D', '#C6FF00', '#FFC857', '#7CE0C3'
 MONO = 'Consolas,monospace'
-# Each project keeps the accent colour of its cover; anything new cycles through the fallback list.
-REPO_COLORS = {'hamiYami': '#FF7A5C', 'EXAMassist': '#7CE0C3', 'vibeassist': '#F29BD4', 'curseek': '#FF5C7A',
-               'portfolio': '#FFC857', 'whomst': '#FF642D', 'financeApp': '#E6FF7A', 'VeloCity': '#90DFFF', 'CVai': '#B8A6FF'}
-FALLBACK = ['#9DB5FF', '#FF9B5E', '#9DB58F', '#F3EFE5']
-# Product names for repositories whose name differs from what the profile calls them.
-DISPLAY = {'EXAMassist': 'UniExamer', 'vibeassist': 'VibeAssist', 'hamiYami': 'HamiYami'}
 MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC']
 # The year grid uses GitHub's own greens for activity levels 1–4, public and private alike.
 RAMP = ['#0E4429', '#006D32', '#26A641', '#39D353']
@@ -108,15 +94,6 @@ def fetch(url, headers):
             time.sleep(25 * attempt)
 
 
-def api(path):
-    headers = {'Accept': 'application/vnd.github+json'}
-    if os.environ.get('GITHUB_TOKEN'):
-        headers['Authorization'] = 'Bearer ' + os.environ['GITHUB_TOKEN']
-    else:
-        time.sleep(6.5)      # the unauthenticated search limit is 10 requests a minute
-    return json.loads(fetch(API + path, headers))
-
-
 def private_on(day):
     """Private contributions on one day, read from the profile's public day view."""
     page = fetch(f'{WEB}/{USER}?tab=overview&from={day}&to={day}', {'Accept': 'text/html', 'X-Requested-With': 'XMLHttpRequest'})
@@ -135,44 +112,13 @@ def read_calendar():
 
 
 def collect(today, previous, calendar):
-    # 1. Official totals per day: the profile's own contribution calendar.
-    window = [d['date'] for d in calendar]
-
-    # 2. Public commits by this account, in 30-day slices so no slice can hit the search cap.
-    commits = []
-    for start in range(0, len(window), 30):
-        chunk = window[start:start + 30]
-        query = quote(f'author:{USER} author-date:{chunk[0]}..{chunk[-1]}')
-        for page in range(1, 11):
-            for attempt in range(4):      # search sometimes times out and says so; ask again
-                result = api(f'/search/commits?q={query}&sort=author-date&order=desc&per_page=100&page={page}')
-                if not result.get('incomplete_results'):
-                    break
-                time.sleep(10)
-            else:
-                raise ValueError('Commit search stayed incomplete; preserving previous image')
-            for item in result['items']:
-                repo = item['repository']
-                # Never keep anything from a private repository, and leave this profile repository out.
-                if repo.get('private') or repo['full_name'] == f'{USER}/{USER}':
-                    continue
-                when = item['commit']['author']['date']
-                commits.append({'date': when[:10], 'when': dt.datetime.fromisoformat(re.sub(r'\.\d+', '', when).replace('Z', '+00:00')),
-                                'repo': repo['name'], 'merge': len(item['parents']) > 1,
-                                'message': item['commit']['message'].strip().split('\n')[0]})
-            if len(result['items']) < 100:
-                break
-    inside = set(window)
-    commits = [c for c in commits if c['date'] in inside]
-    public_by_day = collections.Counter(c['date'] for c in commits)
-
-    # 3. Private contributions per day. Only days the public commits do not fully explain are looked up.
+    """Split every day's total into public and private. Days already settled in the last snapshot are reused."""
     known = {d['date']: d for d in (previous or {}).get('days', [])}
     final_before = (today - dt.timedelta(days=RECHECK_DAYS)).isoformat()
     days, lookups = [], 0
     for cell in calendar:
         day, total = cell['date'], cell['count']
-        if total == 0 or total == public_by_day[day]:
+        if total == 0:
             private = 0
         elif day < final_before and day in known and known[day]['total'] == total:
             private = known[day]['private']
@@ -181,40 +127,32 @@ def collect(today, previous, calendar):
             lookups += 1
             time.sleep(0.4)
         days.append({'date': day, 'level': cell['level'], 'total': total, 'private': private})
-    total, private = sum(d['total'] for d in days), sum(d['private'] for d in days)
-    if previous and previous.get('private', 0) >= 10 and private == 0:
+    if previous and previous.get('private', 0) >= 10 and not any(d['private'] for d in days):
         raise ValueError('Private counts vanished; preserving previous image')
+    print(f'{lookups} day views read.')
+    return summarize(days)
 
-    repos = collections.Counter(c['repo'] for c in commits).most_common(6)
-    last = {}
-    for c in commits:
-        last[c['repo']] = max(last.get(c['repo'], ''), c['date'])
-    feed, shown = [], collections.Counter()
-    for c in sorted(commits, key=lambda c: c['when'], reverse=True):
-        if not c['merge'] and shown[c['repo']] < FEED_PER_REPO:
-            shown[c['repo']] += 1
-            feed.append({'date': c['date'], 'repo': c['repo'], 'message': c['message']})
-    # Private work is grouped by week (Monday to Sunday): one masked row per week that had any.
-    weeks = {}
+
+def summarize(days):
+    """Everything the panels show, worked out from the daily counts alone."""
+    total, private = sum(d['total'] for d in days), sum(d['private'] for d in days)
+    weeks = {}                  # Monday to Sunday; `from` and `date` are the first and last active day
     for d in days:
-        if d['private']:
+        if d['total']:
             date = dt.date.fromisoformat(d['date'])
-            week = weeks.setdefault((date - dt.timedelta(days=date.weekday())).isoformat(), {'from': d['date'], 'private': 0})
+            week = weeks.setdefault((date - dt.timedelta(days=date.weekday())).isoformat(), {'from': d['date'], 'public': 0, 'private': 0})
             week['date'] = d['date']
+            week['public'] += d['total'] - d['private']
             week['private'] += d['private']
-    feed += [weeks[k] for k in sorted(weeks)][-FEED_PRIVATE_WEEKS:]
-    feed.sort(key=lambda r: (r['date'], 'private' not in r), reverse=True)
-    feed = feed[:FEED_ROWS]
-
     streak = run = 0
     for d in days:
         run = run + 1 if d['total'] else 0
         streak = max(streak, run)
     best = max(days, key=lambda d: (d['total'], d['date']))
-    print(f'{len(commits)} public commits found, {lookups} day views read.')
-    return {'from': window[0], 'to': window[-1], 'total': total, 'public': total - private, 'private': private,
+    return {'from': days[0]['date'], 'to': days[-1]['date'], 'total': total, 'public': total - private, 'private': private,
             'active': sum(1 for d in days if d['total']), 'streak': streak, 'best': {'date': best['date'], 'total': best['total']},
-            'repos': [{'name': n, 'commits': c, 'last': last[n]} for n, c in repos], 'feed': feed, 'days': days}
+            'recent': [{'days': n, 'total': sum(d['total'] for d in days[-n:])} for n in (7, 30, 90, 180)],
+            'weeks': [weeks[k] for k in sorted(weeks, reverse=True)][:FEED_WEEKS], 'days': days}
 
 
 # ───────────────────────── drawing ─────────────────────────
@@ -224,10 +162,6 @@ SEGMENTS = {'0': 'abcdef', '1': 'bc', '2': 'abged', '3': 'abgcd', '4': 'fgbc', '
 CYCLE = 14          # seconds: the readouts boot, count up, hold, blink off and start again
 BOOT = (4, 24)      # percent of the cycle in which the readouts count up
 HOLD_END = 95       # percent of the cycle after which the readouts blink off
-
-
-def clip(s, n):
-    return s if len(s) <= n else s[:n - 1].rstrip() + '…'
 
 
 def stamp(day, start=None):
@@ -307,16 +241,7 @@ def render(data, snapshot):
             s += f'<circle cx="{sx}" cy="{sy}" r="3" fill="{LINE}"/>'
         return s + t(x + 28, y + 40, label, 20, color, extra=' letter-spacing="2"')
 
-    order = list(dict.fromkeys([r['name'] for r in data['repos']] + [r['repo'] for r in data['feed'] if 'repo' in r]))
-
-    def color_for(repo):
-        return REPO_COLORS.get(repo) or FALLBACK[order.index(repo) % len(FALLBACK)]
-
-    def name_of(repo):
-        return DISPLAY.get(repo, repo)
-
-    total, public, private, days, feed = data['total'], data['public'], data['private'], data['days'], data['feed']
-    today = dt.date.fromisoformat(snapshot)
+    total, public, private, days, weekly = data['total'], data['public'], data['private'], data['days'], data['weeks']
     body = ''
 
     # ── Header, with a light running along its lower edge.
@@ -340,7 +265,7 @@ def render(data, snapshot):
              + lock(438, 237, PRIVATE) + t(456, 244, 'PRIVATE', 20, PRIVATE, extra=' letter-spacing="2"')
              + seven_seg('q', 440, 258, private, n, small, PRIVATE, css))
 
-    # ── Panel 2: a gauge for active days, and a status light per project.
+    # ── Panel 2: a gauge for active days, and how much of the work is recent.
     body += panel(616, 84, 560, 260, 'ACTIVE DAYS', TEAL)
     cx, cy, R = 752, 268, 100
     frac = data['active'] / len(days)
@@ -363,20 +288,16 @@ def render(data, snapshot):
                f'@keyframes arc{{0%,{BOOT[0]}%{{stroke-dashoffset:1}}{BOOT[1]}%,{HOLD_END}%{{stroke-dashoffset:0}}100%{{stroke-dashoffset:1}}}}'
                f'.arc{{animation:arc {CYCLE}s ease-out infinite}}')
 
-    rows = [(name_of(r['name']).upper(), r['commits'], color_for(r['name']), r['last'], False) for r in data['repos'][:3]]
-    if private:
-        rows.append(('PRIVATE', private, PRIVATE, max(d['date'] for d in days if d['private']), True))
-    rows.sort(key=lambda r: -r[1])
-    body += t(904, 124, 'PROJECTS', 20, extra=' letter-spacing="2"')
-    for i, (name, count, col, seen, masked) in enumerate(rows[:4]):
+    # Each light is on if that period had any work.
+    body += t(904, 124, 'IN THE LAST', 20, extra=' letter-spacing="2"')
+    for i, (row, col) in enumerate(zip(data['recent'], (PRIVATE, TEAL, AMBER, PUBLIC))):
         y = 168 + i * 46
-        if (today - dt.date.fromisoformat(seen)).days <= LIGHT_DAYS:
+        if row['total']:
             body += (f'<circle class="led" style="animation-delay:{i * 0.3:.1f}s" cx="914" cy="{y - 7}" r="9" fill="{col}"/>'
                      f'<circle cx="914" cy="{y - 7}" r="14" fill="none" stroke="{col}" stroke-opacity=".35" stroke-width="2"/>')
         else:
             body += f'<circle cx="914" cy="{y - 7}" r="9" fill="#232A35" stroke="{col}" stroke-opacity=".45" stroke-width="1.5"/>'
-        body += (lock(944, y - 9, col, 1.05) + t(960, y, name, 22, col, 700)) if masked else t(938, y, clip(name, 11), 22, col, 700)
-        body += t(1152, y, count, 22, CREAM, 700, ' text-anchor="end"')
+        body += t(938, y, f'{row["days"]} DAYS', 22, col, 700) + t(1152, y, row['total'], 22, CREAM, 700, ' text-anchor="end"')
 
     # ── Panel 3: every day of the year, as on the profile's own calendar, coloured by who saw the work.
     body += panel(24, 360, 1152, 250, 'EVERY DAY')
@@ -420,41 +341,37 @@ def render(data, snapshot):
                f'@keyframes scan{{0%{{transform:translateX({span[0]:.0f}px);opacity:0}}3%{{opacity:.8}}55%{{transform:translateX({span[1]:.0f}px);opacity:.8}}58%,100%{{transform:translateX({span[1]:.0f}px);opacity:0}}}}'
                '.scan{opacity:0;animation:scan 8s linear infinite}')
 
-    # ── Panel 4: the latest work, scrolling. Public commits carry their message; private weeks are masked.
-    body += panel(24, 626, 1152, 250, 'LATEST')
-    body += t(1148, 666, 'PRIVATE WORK SHOWN AS COUNTS ONLY', 18, extra=' text-anchor="end"')
+    # ── Panel 4: the newest active weeks, scrolling. Each bar is that week's public and private work, to scale.
+    body += panel(24, 626, 1152, 250, 'WEEK BY WEEK')
+    body += t(1148, 666, 'COUNTS ONLY', 18, extra=' text-anchor="end"')
     fx, fy, fw, fh, rh = 52, 684, 1096, 176, 46
+    bar_x, bar_w = 200, 500
+    scale = bar_w / max(w['public'] + w['private'] for w in weekly)
     rows_svg = ''
-    for i, row in enumerate(feed + feed):
-        rows_svg += f'<g transform="translate(0,{i * rh})">'
-        if 'private' in row:
-            n = row['private']
-            rows_svg += lock(12, 20, PRIVATE, 1.15) + t(32, 30, 'PRIVATE', 22, PRIVATE, 700)
-            x, seed = 230, sum(map(ord, row['date']))
-            for k in range(4):
-                w = 60 + (seed * (k + 3) * 7) % 110
-                rows_svg += f'<rect class="mask" style="animation-delay:{(k * 0.35 + i * 0.2) % 2.8:.2f}s" x="{x}" y="16" width="{w}" height="16" rx="5" fill="{PRIVATE}"/>'
-                x += w + 10
-            rows_svg += t(x + 12, 30, f'{n} contribution{"" if n == 1 else "s"}', 22, CREAM)
-        else:
-            col = color_for(row['repo'])
-            rows_svg += (f'<circle cx="12" cy="23" r="7" fill="{col}"/>' + t(32, 30, clip(name_of(row['repo']), 12), 22, col, 700)
-                         + t(230, 30, clip(row['message'], 58), 22, CREAM))
-        rows_svg += t(fw, 30, stamp(row['date'], row.get('from')), 20, extra=' text-anchor="end"')
+    for i, week in enumerate(weekly + weekly):
+        rows_svg += f'<g transform="translate(0,{i * rh})">' + t(0, 30, stamp(week['date'], week['from']), 20)
+        x = bar_x
+        for count, col in ((week['public'], PUBLIC), (week['private'], PRIVATE)):
+            if count:
+                w = max(6, count * scale)
+                rows_svg += f'<rect class="bar" style="animation-delay:{i * 0.2 % 2.8:.1f}s" x="{x:.1f}" y="15" width="{w:.1f}" height="17" rx="4" fill="{col}"/>'
+                x += w + 4
+        rows_svg += (t(885, 30, f'{week["public"]} PUBLIC', 20, PUBLIC if week['public'] else MUTED, 700, ' text-anchor="end"')
+                     + lock(926, 20, PRIVATE if week['private'] else MUTED, 1.05)
+                     + t(fw, 30, f'{week["private"]} PRIVATE', 20, PRIVATE if week['private'] else MUTED, 700, ' text-anchor="end"'))
         rows_svg += f'<path d="M0 45.5H{fw}" stroke="#1A222E" fill="none"/></g>'
-    loop = len(feed) * rh
+    loop = len(weekly) * rh
     css.append(f'@keyframes feed{{to{{transform:translateY(-{loop}px)}}}}.feed{{animation:feed {max(10, loop / 22):.1f}s linear infinite}}'
-               '@keyframes mask{0%,100%{opacity:.2}50%{opacity:.5}}.mask{opacity:.3;animation:mask 2.8s ease-in-out infinite}')
+               '@keyframes bar{0%,100%{opacity:.55}50%{opacity:.85}}.bar{opacity:.7;animation:bar 2.8s ease-in-out infinite}')
     body += (f'<clipPath id="fv"><rect x="{fx}" y="{fy}" width="{fw}" height="{fh}"/></clipPath>'
              f'<g clip-path="url(#fv)"><g transform="translate({fx},{fy})"><g class="feed">{rows_svg}</g></g>'
              f'<rect x="{fx}" y="{fy}" width="{fw}" height="26" fill="url(#ft)"/><rect x="{fx}" y="{fy + fh - 40}" width="{fw}" height="40" fill="url(#fb)"/></g>')
 
-    latest = '; '.join(f"{r['date']} {name_of(r['repo'])}: {r['message']}" for r in feed if 'repo' in r)
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-labelledby="t d">'
         f'<title id="t">Control room: {total} contributions in the last year, {public} public and {private} private, on {data["active"]} active days</title>'
-        f'<desc id="d">Longest streak {data["streak"]} days; busiest day {best["date"]} with {best["total"]}. Private work is shown as counts only. Projects: '
-        + escape(', '.join(f'{r[0].title()} {r[1]}' for r in rows)) + f'. Latest public commits: {escape(latest)}</desc>'
+        f'<desc id="d">Longest streak {data["streak"]} days; busiest day {best["date"]} with {best["total"]}. Counts only, no project names. '
+        + escape(', '.join(f'{r["total"]} in the last {r["days"]} days' for r in data['recent'])) + '.</desc>'
         '<style>' + ''.join(css) + '@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>'
         '<defs>'
         '<filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3.5" result="b"/>'
@@ -471,7 +388,7 @@ def render(data, snapshot):
 
 # ───────────────────────── entry point ─────────────────────────
 
-KEYS = ('from', 'to', 'total', 'public', 'private', 'active', 'streak', 'best', 'repos', 'feed', 'days')
+KEYS = ('from', 'to', 'total', 'public', 'private', 'active', 'streak', 'best', 'recent', 'weeks', 'days')
 
 
 def main():
@@ -487,7 +404,7 @@ def main():
         previous = json.loads(args.seed.read_text(encoding='utf-8'))
     if args.input:
         stored = json.loads(args.input.read_text(encoding='utf-8'))
-        data, snapshot = {k: stored[k] for k in KEYS}, stored['snapshot']
+        data, snapshot = summarize(stored['days']), stored['snapshot']
     else:
         today = dt.datetime.now(dt.timezone.utc).date()
         calendar = read_calendar()
@@ -502,9 +419,9 @@ def main():
             return
     args.output_dir.mkdir(parents=True, exist_ok=True)
     (args.output_dir / 'contributions.svg').write_text(render(data, snapshot), encoding='utf-8', newline='\n')
-    payload = {'source': [f'{WEB}/users/{USER}/contributions', f'{API}/search/commits', f'{WEB}/{USER}?tab=overview'],
+    payload = {'source': [f'{WEB}/users/{USER}/contributions', f'{WEB}/{USER}?tab=overview'],
                'snapshot': snapshot,
-               'scope': 'GitHub contribution calendar totals; public commits by name; private contributions as daily counts only, as shared on the public profile',
+               'scope': 'GitHub contribution calendar totals, split into public and private as daily counts only, as shared on the public profile',
                **data}
     target.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + '\n', encoding='utf-8', newline='\n')
     print(f'Rendered {data["total"]} contributions: {data["public"]} public, {data["private"]} private, {data["active"]} active days.')

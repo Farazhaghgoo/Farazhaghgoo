@@ -1,11 +1,10 @@
 {
   "source": [
     "https://github.com/users/Farazhaghgoo/contributions",
-    "https://api.github.com/search/commits",
     "https://github.com/Farazhaghgoo?tab=overview"
   ],
   "snapshot": "2026-12-31",
-  "scope": "GitHub contribution calendar totals; public commits by name; private contributions as daily counts only, as shared on the public profile",
+  "scope": "GitHub contribution calendar totals, split into public and private as daily counts only, as shared on the public profile",
   "from": "2025-12-28",
   "to": "2026-12-31",
   "total": 1910,
@@ -17,118 +16,120 @@
     "date": "2026-12-24",
     "total": 116
   },
-  "repos": [
+  "recent": [
     {
-      "name": "hamiYami",
-      "commits": 41,
-      "last": "2026-10-26"
+      "days": 7,
+      "total": 35
     },
     {
-      "name": "vibeassist",
-      "commits": 38,
-      "last": "2026-10-13"
+      "days": 30,
+      "total": 349
     },
     {
-      "name": "curseek",
-      "commits": 32,
-      "last": "2026-10-19"
+      "days": 90,
+      "total": 1008
     },
     {
-      "name": "inRebusED-redesign-website",
-      "commits": 30,
-      "last": "2026-05-14"
-    },
-    {
-      "name": "fliwyee",
-      "commits": 25,
-      "last": "2026-11-22"
-    },
-    {
-      "name": "nuts",
-      "commits": 23,
-      "last": "2026-11-12"
+      "days": 180,
+      "total": 1539
     }
   ],
-  "feed": [
+  "weeks": [
     {
       "from": "2026-12-30",
+      "public": 0,
       "private": 25,
       "date": "2026-12-30"
     },
     {
       "from": "2026-12-22",
+      "public": 0,
       "private": 164,
       "date": "2026-12-25"
     },
     {
       "from": "2026-12-14",
+      "public": 3,
       "private": 41,
       "date": "2026-12-18"
     },
     {
-      "date": "2026-12-15",
-      "repo": "noMeetNotif",
-      "message": "Include the built Curtain.exe so a pull is ready to run"
-    },
-    {
-      "date": "2026-12-15",
-      "repo": "noMeetNotif",
-      "message": "Add Curtain: hide notifications and pop-ups while screen sharing"
-    },
-    {
       "from": "2026-12-07",
+      "public": 0,
       "private": 106,
       "date": "2026-12-13"
     },
     {
       "from": "2026-11-30",
+      "public": 0,
       "private": 30,
       "date": "2026-12-03"
     },
     {
       "from": "2026-11-23",
+      "public": 4,
       "private": 88,
       "date": "2026-11-29"
     },
     {
-      "date": "2026-11-26",
-      "repo": "automatic-checker-L4ALL",
-      "message": "Add 1-click browser upload screen for non-technical office staff"
+      "from": "2026-11-17",
+      "public": 50,
+      "private": 34,
+      "date": "2026-11-22"
     },
     {
-      "date": "2026-11-26",
-      "repo": "automatic-checker-L4ALL",
-      "message": "Support descriptive Italian Moodle 5.x course shortnames and add Dussmann config template"
+      "from": "2026-11-09",
+      "public": 38,
+      "private": 52,
+      "date": "2026-11-14"
     },
     {
-      "date": "2026-11-26",
-      "repo": "automatic-checker-L4ALL",
-      "message": "Initial release of L4ALL HR-to-Moodle learner import app"
+      "from": "2026-11-02",
+      "public": 0,
+      "private": 78,
+      "date": "2026-11-07"
     },
     {
-      "date": "2026-11-22",
-      "repo": "fliwyee",
-      "message": "v0.5.1: replay from the real sentence start, pause on capture, simpler tags"
+      "from": "2026-10-26",
+      "public": 10,
+      "private": 128,
+      "date": "2026-10-30"
     },
     {
-      "date": "2026-11-20",
-      "repo": "fliwyee",
-      "message": "v0.5: notebooks, tags, bold copy, sentence replay, HTML files"
+      "from": "2026-10-19",
+      "public": 37,
+      "private": 0,
+      "date": "2026-10-23"
     },
     {
-      "date": "2026-11-20",
-      "repo": "fliwyee",
-      "message": "README: v0.4.1 (other websites)"
+      "from": "2026-10-12",
+      "public": 66,
+      "private": 0,
+      "date": "2026-10-15"
     },
     {
-      "date": "2026-11-18",
-      "repo": "clipmaxxing",
-      "message": "Reliability test: make CUDA the first attempt explicitly"
+      "from": "2026-10-05",
+      "public": 25,
+      "private": 29,
+      "date": "2026-10-08"
     },
     {
-      "date": "2026-11-18",
-      "repo": "clipmaxxing",
-      "message": "Montage editor: a scene can only be trimmed within its own footage"
+      "from": "2026-09-30",
+      "public": 18,
+      "private": 36,
+      "date": "2026-10-01"
+    },
+    {
+      "from": "2026-09-21",
+      "public": 7,
+      "private": 182,
+      "date": "2026-09-27"
+    },
+    {
+      "from": "2026-09-14",
+      "public": 0,
+      "private": 38,
+      "date": "2026-09-17"
     }
   ],
   "days": [
