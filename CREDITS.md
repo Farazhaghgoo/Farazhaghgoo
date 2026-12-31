@@ -17,7 +17,7 @@ The UniExamer question and every other cover element are conceptual artwork, not
 
 ## Content verification
 
-- [UniExamer](https://uniexamer.com), built with [AMIRAK-code](https://github.com/AMIRAK-code). The description was checked against its repository README, and the site answered, on 11 November 2026. The repository has since become private, so the profile links only to the website.
+- [UniExamer](https://uniexamer.com), built with [AMIRAK-code](https://github.com/AMIRAK-code). The stack was checked against its repository README on 11 November 2026; the exam list was checked against the live site on 31 December 2026. The repository has since become private, so the profile links only to the website.
 - [NUTS](https://github.com/Farazhaghgoo/nuts). Checked against its README and manifest (version 1.3.2) on 31 December 2026.
 - The two inRebus cards say only what kind of work was done and the experience behind it. They leave out client, system and site details on purpose.
 

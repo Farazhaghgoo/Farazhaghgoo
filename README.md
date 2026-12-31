@@ -37,7 +37,7 @@
 <a id="independent-projects"></a>
 <img src="assets/section-projects.svg" width="100%" alt="02 — What I’m building">
 
-<a href="https://uniexamer.com"><img src="assets/uniexamer.svg" width="100%" alt="UniExamer, a live website built with AMIRAK-code — exam practice for university admission tests: Bocconi, SAT, ACT, LSAT, GMAT, GRE, PoliTo TIL and CISIA TOLC. Every rule about how an exam works is checked against the test maker’s own pages, with the source and the date. Next.js, TypeScript, Supabase, Stripe, Claude, Cloudflare Workers. Opens uniexamer.com."></a>
+<a href="https://uniexamer.com"><img src="assets/uniexamer.svg" width="100%" alt="UniExamer, a live website built with AMIRAK-code — exam practice for university admission tests: Bocconi, IMAT, TOLC, CEnT-S, PoliTo TIL, SAT, ACT, LSAT, GMAT and GRE. Every answer is explained, and exam rules are checked against the test makers’ own pages. Next.js, TypeScript, Supabase, Stripe, Claude, Cloudflare Workers. Opens uniexamer.com."></a>
 
 <a href="https://github.com/Farazhaghgoo/nuts"><img src="assets/nuts.svg" width="100%" alt="NUTS, No Unwanted Tabs or Swaps — a side project. A Chrome extension with one switch that stops sites from opening ad tabs or swapping yours. Opens its source code."></a>
 

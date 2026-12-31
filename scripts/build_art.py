@@ -229,11 +229,11 @@ def uniexamer():
         + f'<path d="M{x0 + w - 36} {rows[2] + 11}l4 4l8-8" fill="none" stroke="{teal}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>'
     )
     extra = text(470, 92, 'PRACTICE FOR', MUTED, 15, ls=1)
-    for k, name in enumerate(['BOCCONI', 'SAT', 'GMAT', 'TOLC-I', 'LSAT']):
+    for k, name in enumerate(['BOCCONI', 'IMAT', 'SAT', 'TOLC-I', 'CENT-S']):
         extra += text(470, 128, name, teal, 32, SANS, 900, 0.5, f' class="ex ex{k}" style="animation-delay:{2 * k}s"')
     wide_card('uniexamer.svg', '01 / LIVE WEBSITE / WITH AMIRAK-CODE', 'UniExamer', 'EXAM PRACTICE / EVERY RULE SOURCED', teal,
-              'Practice for university admission tests: Bocconi, SAT, ACT, LSAT, GMAT, GRE, PoliTo TIL and CISIA TOLC. '
-              'Every rule about how an exam works is checked against the test maker’s own pages, with the source and the date.',
+              'Practice for university admission tests: Bocconi, IMAT, TOLC, CEnT-S, PoliTo TIL, SAT, ACT, LSAT, GMAT and GRE. '
+              'Every answer is explained, and exam rules are checked against the test makers’ own pages.',
               'NEXT.JS · TYPESCRIPT · SUPABASE · STRIPE · CLAUDE · CLOUDFLARE WORKERS', 'UNIEXAMER.COM', css,
               f'<g transform="translate(842,78) scale(1.4)">{art}</g>', extra)
 
