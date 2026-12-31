@@ -18,7 +18,7 @@
 
 <img src="assets/intro.svg" width="100%" alt="I’m Faraz, a developer and product builder in Turin, Italy. Industrial interfaces by day. Independent experiments whenever an idea won’t leave me alone. I care about the system underneath, the interaction on top, and the details in between.">
 
-<img src="assets/marquee.svg" width="100%" alt="UniExamer, industrial HMI, digital twin, design systems, web motion, NUTS">
+<img src="assets/marquee.svg" width="100%" alt="UniExamer, industrial HMI, digital twin, design systems, web motion">
 
 <p align="center">
   <a href="#professional-work"><img src="assets/nav-inrebus.svg" height="30" alt="01 — inRebus"></a>
@@ -38,8 +38,6 @@
 <img src="assets/section-projects.svg" width="100%" alt="02 — What I’m building">
 
 <a href="https://uniexamer.com"><img src="assets/uniexamer.svg" width="100%" alt="UniExamer, a live website built with AMIRAK-code — exam practice for university admission tests: Bocconi, IMAT, TOLC, CEnT-S, PoliTo TIL, SAT, ACT, LSAT, GMAT and GRE. Every answer is explained, and exam rules are checked against the test makers’ own pages. Next.js, TypeScript, Supabase, Stripe, Claude, Cloudflare Workers. Opens uniexamer.com."></a>
-
-<a href="https://github.com/Farazhaghgoo/nuts"><img src="assets/nuts.svg" width="100%" alt="NUTS, No Unwanted Tabs or Swaps — a side project. A Chrome extension with one switch that stops sites from opening ad tabs or swapping yours. Opens its source code."></a>
 
 <a id="control-room"></a>
 <img src="assets/section-control.svg" width="100%" alt="03 — Control room">

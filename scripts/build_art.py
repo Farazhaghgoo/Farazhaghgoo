@@ -1,14 +1,11 @@
 """Rebuild the hand-designed profile artwork. Every block of the README is a dark image, so the
 profile looks the same in GitHub's light and dark themes: intro, buttons, project and work
-cards, the NUTS strip, toolkit, footer, marquee and section labels.
+cards, toolkit, footer, marquee and section labels.
 
 Python standard library only. Run it after editing a design below:
 
     python3 scripts/build_art.py
-
-The face in the NUTS strip is scripts/source/nuts.png, a copy of icons/on-128.png in the NUTS repository.
 """
-import base64
 import re
 import sys
 import textwrap
@@ -17,7 +14,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parent / 'assets'
-SOURCE = HERE / 'source'      # artwork that other blocks nest: the work covers, the skill icons and the NUTS face
+SOURCE = HERE / 'source'      # artwork that other blocks nest: the work covers and the skill icons
 
 BG, PANEL, LINE, MUTED, CREAM = '#0B0E14', '#111722', '#29313C', '#939BA8', '#F3EFE5'
 INSET, ORANGE = '#0A0F18', '#FF642D'
@@ -124,23 +121,6 @@ def buttons():
         pill(label, f'{name}.svg')
 
 
-def nuts():
-    """The one side project on the profile: a slim strip under the UniExamer card."""
-    W, H, green = 1200, 128, '#3FB56B'
-    face = base64.b64encode((SOURCE / 'nuts.png').read_bytes()).decode()
-    css = '@keyframes bob{from{transform:translateY(2px)}to{transform:translateY(-3px)}}.bob{animation:bob 1.8s ease-in-out infinite alternate}'
-    body = (
-        f'<image class="bob" x="40" y="24" width="80" height="80" href="data:image/png;base64,{face}"/>'
-        + text(150, 50, '02 / SIDE PROJECT / CHROME EXTENSION', MUTED, 15)
-        + text(148, 96, 'NUTS', CREAM, 40, SANS, 900, -0.8)
-        + text(280, 94, 'One switch that stops sites from opening ad tabs or swapping yours.', SOFT, 21, SANS)
-        + text(1156, 50, 'VIEW CODE  ↗', green, 15, weight=700, extra=' text-anchor="end"')
-    )
-    (OUT / 'nuts.svg').write_text(frame(W, H, 'NUTS — No Unwanted Tabs or Swaps',
-                                        'A Chrome extension with one switch that stops sites from opening ad tabs or swapping yours. The link opens its source code.',
-                                        css, body), encoding='utf-8')
-
-
 def footer():
     W, H = 1200, 220
     css = '@keyframes nudge{0%,100%{transform:translate(0,0)}50%{transform:translate(6px,-6px)}}.nudge{animation:nudge 2.4s ease-in-out infinite}'
@@ -231,7 +211,7 @@ def uniexamer():
     extra = text(470, 92, 'PRACTICE FOR', MUTED, 15, ls=1)
     for k, name in enumerate(['BOCCONI', 'IMAT', 'SAT', 'TOLC-I', 'CENT-S']):
         extra += text(470, 128, name, teal, 32, SANS, 900, 0.5, f' class="ex ex{k}" style="animation-delay:{2 * k}s"')
-    wide_card('uniexamer.svg', '01 / LIVE WEBSITE / WITH AMIRAK-CODE', 'UniExamer', 'EXAM PRACTICE / EVERY RULE SOURCED', teal,
+    wide_card('uniexamer.svg', 'LIVE WEBSITE / WITH AMIRAK-CODE', 'UniExamer', 'EXAM PRACTICE / EVERY RULE SOURCED', teal,
               'Practice for university admission tests: Bocconi, IMAT, TOLC, CEnT-S, PoliTo TIL, SAT, ACT, LSAT, GMAT and GRE. '
               'Every answer is explained, and exam rules are checked against the test makers’ own pages.',
               'NEXT.JS · TYPESCRIPT · SUPABASE · STRIPE · CLAUDE · CLOUDFLARE WORKERS', 'UNIEXAMER.COM', css,
@@ -267,7 +247,7 @@ def toolkit():
 def marquee():
     W, H = 1200, 44
     names = [('UNIEXAMER', '#7CE0C3'), ('INDUSTRIAL HMI', ORANGE), ('DIGITAL TWIN', '#90DFFF'),
-             ('DESIGN SYSTEMS', '#FFC857'), ('WEB MOTION', '#F29BD4'), ('NUTS', '#3FB56B')]
+             ('DESIGN SYSTEMS', '#FFC857'), ('WEB MOTION', '#F29BD4')]
     slot = W / len(names)
     seg = ''
     for copy in range(2):
@@ -277,7 +257,7 @@ def marquee():
             seg += f'<rect x="{x - 3:.1f}" y="19" width="6" height="6" fill="{LINE}" transform="rotate(45 {x:.1f} 22)"/>'
     svg = (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-labelledby="t">'
-        '<title id="t">UniExamer, industrial HMI, digital twin, design systems, web motion, NUTS</title>'
+        '<title id="t">UniExamer, industrial HMI, digital twin, design systems, web motion</title>'
         f'<style>@keyframes roll{{to{{transform:translateX(-{W}px)}}}}.roll{{animation:roll 38s linear infinite}}{RM}</style>'
         f'<defs><clipPath id="c"><rect width="{W}" height="{H}" rx="12"/></clipPath>'
         f'<linearGradient id="f"><stop stop-color="{BG}"/><stop offset=".1" stop-color="{BG}" stop-opacity="0"/>'
@@ -312,7 +292,6 @@ def sections():
 
 if __name__ == '__main__':
     uniexamer()
-    nuts()
     work_cards()
     intro()
     buttons()

@@ -12,7 +12,7 @@ Farazhaghgoo/
 ├── scripts/
 │   ├── update_contributions.py   # Control room   (run by the workflow)
 │   ├── build_art.py              # Every other block   (run by hand after a design change)
-│   └── source/                   # Artwork the blocks nest: work covers, skill icons, NUTS face
+│   └── source/                   # Artwork the blocks nest: work covers, skill icons
 └── .github/workflows/
     └── profile-activity.yml
 ```
@@ -53,6 +53,6 @@ The first run reads one page per active day and takes a minute or two; later run
 
 ## Motion and accessibility
 
-The hero and typing line animate with SVG, without scripts, and reduced-motion picture sources give static versions of both. Every other animated block uses CSS animation that stops under `prefers-reduced-motion` and then shows its final state. No external widget has to respond when someone views the README: the typing SVG includes its font, the skill icons are stored locally, and the NUTS strip embeds its picture.
+The hero and typing line animate with SVG, without scripts, and reduced-motion picture sources give static versions of both. Every other animated block uses CSS animation that stops under `prefers-reduced-motion` and then shows its final state. No external widget has to respond when someone views the README: the typing SVG includes its font, and the skill icons are stored locally.
 
 Professional artwork is illustrative, not a screenshot or a representation of private architecture. No private implementation details are included.
