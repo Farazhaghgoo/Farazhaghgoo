@@ -7,9 +7,9 @@
   "scope": "GitHub contribution calendar totals, split into public and private as daily counts only, as shared on the public profile",
   "from": "2025-12-28",
   "to": "2027-01-01",
-  "total": 2006,
+  "total": 2024,
   "public": 358,
-  "private": 1648,
+  "private": 1666,
   "active": 134,
   "streak": 14,
   "best": {
@@ -19,26 +19,26 @@
   "recent": [
     {
       "days": 7,
-      "total": 121
+      "total": 139
     },
     {
       "days": 30,
-      "total": 441
+      "total": 459
     },
     {
       "days": 90,
-      "total": 1104
+      "total": 1122
     },
     {
       "days": 180,
-      "total": 1635
+      "total": 1653
     }
   ],
   "weeks": [
     {
       "from": "2026-12-30",
       "public": 0,
-      "private": 121,
+      "private": 139,
       "date": "2027-01-01"
     },
     {
@@ -2349,9 +2349,9 @@
     },
     {
       "date": "2027-01-01",
-      "level": 1,
-      "total": 16,
-      "private": 16
+      "level": 2,
+      "total": 34,
+      "private": 34
     }
   ]
 }
